@@ -1,0 +1,1831 @@
+<!DOCTYPE html>
+<html lang="id" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>KKN 224 JAYANTARA — Membumikan Ekotheologi Berbasis Rahmatan Lil ‘Alamin</title>
+    
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Poppins:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        kknGreenLight: '#DFF3DC',
+                        kknSage: '#BFE8C1',
+                        kknPink: '#F8C8D8',
+                        kknPeach: '#FFD9C7',
+                        kknCream: '#FFF9F2',
+                        kknDarkGreen: '#315C45',
+                        kknDeepGreen: '#1E3B2C',
+                        kknAccentYellow: '#FFE599',
+                    },
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        heading: ['Poppins', 'Outfit', 'sans-serif'],
+                        accent: ['Outfit', 'sans-serif'],
+                    },
+                    boxShadow: {
+                        'soft': '0 10px 30px -5px rgba(49, 92, 69, 0.08)',
+                        'card': '0 4px 20px rgba(0, 0, 0, 0.05)',
+                        'float': '0 20px 40px rgba(49, 92, 69, 0.15)',
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        /* Custom aesthetics & scrapbook vibes */
+        body {
+            background-color: #FFF9F2;
+            color: #264734;
+            font-family: 'Inter', sans-serif;
+            overflow-x: hidden;
+        }
+
+        .heading-font {
+            font-family: 'Poppins', sans-serif;
+        }
+
+        /* Subtle dotted pattern background */
+        .bg-dots {
+            background-image: radial-gradient(#315C45 0.75px, transparent 0.75px);
+            background-size: 24px 24px;
+            opacity: 0.07;
+        }
+
+        /* Polaroid style image wrapper */
+        .polaroid {
+            background: #ffffff;
+            padding: 12px 12px 28px 12px;
+            box-shadow: 0 10px 25px -5px rgba(0, 0, 0, 0.08);
+            border-radius: 16px;
+            transition: all 0.3s cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        .polaroid:hover {
+            transform: translateY(-8px) rotate(1deg);
+            box-shadow: 0 18px 35px -5px rgba(49, 92, 69, 0.18);
+        }
+
+        /* Custom scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+            height: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #FFF9F2;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #BFE8C1;
+            border-radius: 999px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #315C45;
+        }
+
+        /* Sticker badge animation */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-8px) rotate(3deg); }
+        }
+        .float-sticker {
+            animation: floatSlow 5s ease-in-out infinite;
+        }
+
+        /* Tab active highlight */
+        .tab-btn.active {
+            background-color: #315C45;
+            color: #ffffff;
+            box-shadow: 0 4px 14px rgba(49, 92, 69, 0.25);
+        }
+    </style>
+</head>
+<body class="antialiased text-slate-800">
+
+    <!-- Top Floating Admin / Data Input Quick Bar -->
+    <div id="quick-input-bar" class="bg-kknDarkGreen text-white text-xs py-2 px-4 flex justify-between items-center sticky top-0 z-50 border-b border-emerald-700/40">
+        <div class="flex items-center space-x-2">
+            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+            <span class="font-medium tracking-wide hidden sm:inline">Mode Interaktif KKN 224: Data & Media Dapat Ditambahkan Live</span>
+            <span class="font-medium tracking-wide sm:hidden">Desa Mekarjaya • 2026</span>
+        </div>
+        <div class="flex items-center space-x-2 sm:space-x-4">
+            <button onclick="openModal('addContentModal')" class="bg-kknPink hover:bg-pink-300 text-slate-900 font-semibold px-3 py-1 rounded-full transition-all flex items-center shadow-sm text-xs">
+                <i class="fa-solid fa-plus mr-1.5 text-xs"></i> Tambah Media / Data
+            </button>
+            <button onclick="resetDataToDefault()" title="Reset ke data awal" class="text-emerald-200 hover:text-white px-2 py-1 rounded transition text-xs flex items-center">
+                <i class="fa-solid fa-rotate-right mr-1"></i> <span class="hidden md:inline">Reset Demo</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- Navigation Bar -->
+    <header class="sticky top-[33px] z-40 bg-[#FFF9F2]/90 backdrop-blur-md border-b border-emerald-900/10 transition-all">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20">
+                <!-- Logo & Title -->
+                <a href="#hero" class="flex items-center space-x-3 group">
+                    <div class="w-11 h-11 rounded-2xl bg-gradient-to-tr from-kknSage via-kknGreenLight to-kknPink flex items-center justify-center shadow-md transform group-hover:rotate-6 transition-transform">
+                        <i class="fa-solid fa-seedling text-kknDarkGreen text-xl"></i>
+                    </div>
+                    <div>
+                        <span class="block text-lg font-extrabold heading-font text-kknDarkGreen tracking-tight leading-none">KKN 224 JAYANTARA</span>
+                        <span class="text-[11px] font-medium text-emerald-800/70 tracking-wider">DESA MEKARJAYA 2026</span>
+                    </div>
+                </a>
+
+                <!-- Desktop Navigation Menu -->
+                <nav class="hidden lg:flex items-center space-x-1 text-sm font-medium">
+                    <a href="#hero" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Beranda</a>
+                    <a href="#about" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Tentang</a>
+                    <a href="#team" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Anggota</a>
+                    <a href="#siklus" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Siklus</a>
+                    <a href="#program" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Program Kerja</a>
+                    <a href="#weeks" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Mingguan</a>
+                    <a href="#berita" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Berita Acara</a>
+                    <a href="#video" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Video</a>
+                    <a href="#artikel" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Artikel</a>
+                    <a href="#logbook" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Logbook</a>
+                    <a href="#absensi" class="px-3 py-2 rounded-xl text-emerald-900 hover:bg-kknGreenLight/60 transition">Absensi</a>
+                    <a href="#gallery" class="px-3 py-2 rounded-xl bg-kknSage/50 text-kknDarkGreen hover:bg-kknSage transition font-semibold">Galeri</a>
+                </nav>
+
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" onclick="toggleMobileMenu()" class="lg:hidden p-2 rounded-xl text-kknDarkGreen hover:bg-kknSage/40 focus:outline-none">
+                    <i class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Mobile Menu Dropdown -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-white border-b border-emerald-100 px-4 pt-2 pb-6 space-y-1 text-sm font-medium shadow-xl">
+            <a href="#hero" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Beranda</a>
+            <a href="#about" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Tentang</a>
+            <a href="#team" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Anggota KKN</a>
+            <a href="#siklus" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Siklus SISDAMAS</a>
+            <a href="#program" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Program Kerja</a>
+            <a href="#weeks" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Kegiatan Mingguan</a>
+            <a href="#berita" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Berita Acara</a>
+            <a href="#video" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Video Dokumentasi</a>
+            <a href="#artikel" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Artikel & Prosiding</a>
+            <a href="#logbook" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Logbook Harian</a>
+            <a href="#absensi" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg hover:bg-kknGreenLight">Absensi Kehadiran</a>
+            <a href="#gallery" onclick="toggleMobileMenu()" class="block px-3 py-2 rounded-lg bg-kknSage/60 text-kknDarkGreen">Foto Galeri</a>
+        </div>
+    </header>
+
+    <!-- MAIN CONTAINER -->
+    <main class="relative">
+        <div class="fixed inset-0 bg-dots pointer-events-none z-0"></div>
+
+        <!-- HERO SECTION -->
+        <section id="hero" class="relative pt-12 pb-20 lg:pt-20 lg:pb-32 overflow-hidden z-10">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    
+                    <!-- Left Hero Content -->
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left">
+                        <!-- Location Pill Badge -->
+                        <div class="inline-flex items-center space-x-2 bg-gradient-to-r from-kknGreenLight via-kknSage to-kknPeach px-4 py-2 rounded-full border border-emerald-200/60 shadow-sm float-sticker">
+                            <i class="fa-solid fa-location-dot text-emerald-700"></i>
+                            <span class="text-xs sm:text-sm font-semibold text-kknDarkGreen">Desa Mekarjaya • Sukaluyu • Cianjur • 2026</span>
+                        </div>
+
+                        <!-- Main Heading -->
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-extrabold heading-font text-kknDarkGreen tracking-tight leading-[1.15]">
+                            KKN 224 JAYANTARA
+                        </h1>
+
+                        <!-- Subtitle Tagline -->
+                        <div class="relative inline-block">
+                            <span class="text-xl sm:text-2xl font-bold bg-gradient-to-r from-emerald-800 to-emerald-600 bg-clip-text text-transparent">
+                                “Membumikan Ekotheologi Berbasis Rahmatan Lil ‘Alamin”
+                            </span>
+                            <div class="w-full h-3 bg-kknPeach/70 -mt-2 rounded-full -z-10"></div>
+                        </div>
+
+                        <!-- Short Description -->
+                        <p class="text-slate-600 text-base sm:text-lg max-w-2xl mx-auto lg:mx-0 font-normal leading-relaxed">
+                            Arsip digital & jurnal perjalanan pengabdian mahasiswa KKN Kelompok 224. Menyatu bersama masyarakat Desa Mekarjaya, menjaga kelestarian lingkungan, dan mengabdi dengan nilai-nilai keberlanjutan.
+                        </p>
+
+                        <!-- Call To Action Buttons -->
+                        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="#siklus" class="w-full sm:w-auto px-8 py-4 bg-kknDarkGreen hover:bg-emerald-900 text-white rounded-2xl font-semibold shadow-float hover:shadow-lg transition-all duration-300 flex items-center justify-center group">
+                                Jelajahi Perjalanan Kami
+                                <i class="fa-solid fa-arrow-right ml-3 transform group-hover:translate-x-1 transition-transform"></i>
+                            </a>
+                            <a href="#gallery" class="w-full sm:w-auto px-8 py-4 bg-white border-2 border-kknSage hover:bg-kknGreenLight/40 text-kknDarkGreen rounded-2xl font-semibold transition-all duration-300 flex items-center justify-center shadow-sm">
+                                <i class="fa-regular fa-images mr-2 text-emerald-600"></i> Lihat Dokumentasi
+                            </a>
+                        </div>
+
+                        <!-- Mini Badges / Highlights -->
+                        <div class="pt-6 flex flex-wrap items-center justify-center lg:justify-start gap-4 text-xs font-medium text-emerald-900/80">
+                            <span class="bg-kknCream border border-kknSage/60 px-3 py-1.5 rounded-xl flex items-center"><i class="fa-solid fa-leaf text-emerald-600 mr-2"></i> Ekologi & Keagamaan</span>
+                            <span class="bg-kknCream border border-kknSage/60 px-3 py-1.5 rounded-xl flex items-center"><i class="fa-solid fa-users text-pink-500 mr-2"></i> SISDAMAS Community</span>
+                            <span class="bg-kknCream border border-kknSage/60 px-3 py-1.5 rounded-xl flex items-center"><i class="fa-solid fa-book-open text-amber-500 mr-2"></i> Archive Live 2026</span>
+                        </div>
+                    </div>
+
+                    <!-- Right Hero Visual Collage -->
+                    <div class="lg:col-span-5 relative">
+                        <div class="relative mx-auto max-w-md lg:max-w-none">
+                            <!-- Background Leaf Decor -->
+                            <div class="absolute -top-10 -left-10 w-32 h-32 bg-kknGreenLight/80 rounded-full blur-2xl pointer-events-none"></div>
+                            <div class="absolute -bottom-10 -right-10 w-40 h-40 bg-kknPink/60 rounded-full blur-2xl pointer-events-none"></div>
+
+                            <!-- Main Large Polaroid Card -->
+                            <div class="polaroid transform -rotate-2 border border-emerald-100">
+                                <div class="relative overflow-hidden rounded-xl aspect-[4/3] bg-emerald-100">
+                                    <img id="hero-main-img" src="https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=1000&q=80" alt="KKN 224 Group Photo" class="w-full h-full object-cover transition duration-700 hover:scale-105" onerror="this.src='https://placehold.co/800x600/315C45/FFFFFF?text=KKN+224+JAYANTARA'">
+                                    <div class="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent"></div>
+                                    <div class="absolute bottom-3 left-3 right-3 text-white">
+                                        <p class="text-xs font-semibold tracking-wide uppercase text-emerald-200">Foto Utama Kelompok</p>
+                                        <p class="text-sm font-bold">Desa Mekarjaya, Sukaluyu, Cianjur</p>
+                                    </div>
+                                </div>
+                                <div class="mt-3 flex justify-between items-center px-1">
+                                    <span class="font-accent text-sm font-bold text-kknDarkGreen">“35 Hari Berjejak, Selamanya Berdampak”</span>
+                                    <span class="text-xs font-medium text-slate-400">KKN 2026</span>
+                                </div>
+                            </div>
+
+                            <!-- Floating Sticker Badge 1 -->
+                            <div class="absolute -bottom-6 -left-6 bg-white p-3 rounded-2xl shadow-lg border border-pink-100 flex items-center space-x-3 float-sticker" style="animation-delay: 1s;">
+                                <div class="w-10 h-10 rounded-xl bg-kknPink flex items-center justify-center text-pink-700 font-bold text-lg">
+                                    ☘️
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">4 Siklus SISDAMAS</p>
+                                    <p class="text-[10px] text-slate-500">Berbasis Komunitas</p>
+                                </div>
+                            </div>
+
+                            <!-- Floating Sticker Badge 2 -->
+                            <div class="absolute -top-6 -right-4 bg-white p-3 rounded-2xl shadow-lg border border-emerald-100 flex items-center space-x-3 float-sticker" style="animation-delay: 2.5s;">
+                                <div class="w-10 h-10 rounded-xl bg-kknSage flex items-center justify-center text-emerald-800 font-bold text-lg">
+                                    🏡
+                                </div>
+                                <div>
+                                    <p class="text-xs font-bold text-slate-800">Mekarjaya</p>
+                                    <p class="text-[10px] text-slate-500">Cianjur - Jawa Barat</p>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+
+                </div>
+            </div>
+        </section>
+
+        <!-- QUICK OVERVIEW SECTION -->
+        <section class="py-12 bg-gradient-to-b from-[#FFF9F2] via-emerald-50/50 to-[#FFF9F2] border-y border-emerald-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center mb-10">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Perjalanan Angka</span>
+                    <h2 class="text-2xl sm:text-3xl font-extrabold heading-font text-kknDarkGreen mt-2">35 Hari. 4 Siklus. 1 Perjalanan.</h2>
+                </div>
+
+                <div class="grid grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-6">
+                    <!-- Stat Card 1 -->
+                    <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-card hover:shadow-lg transition-all text-center group">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-kknGreenLight flex items-center justify-center text-kknDarkGreen text-2xl group-hover:scale-110 transition-transform">
+                            📅
+                        </div>
+                        <div class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen count-up" data-target="35">35</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Hari Pengabdian</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Juli - Agustus 2026</p>
+                    </div>
+
+                    <!-- Stat Card 2 -->
+                    <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-card hover:shadow-lg transition-all text-center group">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-kknPink/60 flex items-center justify-center text-pink-700 text-2xl group-hover:scale-110 transition-transform">
+                            🔄
+                        </div>
+                        <div class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen count-up" data-target="4">4</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Siklus SISDAMAS</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Observasi s/d Evaluasi</p>
+                    </div>
+
+                    <!-- Stat Card 3 -->
+                    <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-card hover:shadow-lg transition-all text-center group">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-kknPeach flex items-center justify-center text-amber-700 text-2xl group-hover:scale-110 transition-transform">
+                            👥
+                        </div>
+                        <div class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen count-up" data-target="14">14</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Anggota Kelompok</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Mahasiswa Lintas Jurusan</p>
+                    </div>
+
+                    <!-- Stat Card 4 -->
+                    <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-card hover:shadow-lg transition-all text-center group">
+                        <div class="w-14 h-14 mx-auto mb-3 rounded-2xl bg-amber-100 flex items-center justify-center text-amber-600 text-2xl group-hover:scale-110 transition-transform">
+                            ✨
+                        </div>
+                        <div class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen">∞</div>
+                        <div class="text-xs sm:text-sm font-semibold text-slate-600 mt-1">Cerita & Pembelajaran</div>
+                        <p class="text-[11px] text-slate-400 mt-1">Kenangan Tanpa Batas</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- ABOUT / TENTANG KKN SECTION -->
+        <section id="about" class="py-20 z-10 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Tentang KKN 224</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Mengabdi dengan Hati, Merawat Bumi dengan Aksi</h2>
+                    <p class="text-slate-600 mt-3 text-sm sm:text-base">
+                        Kuliah Kerja Nyata (KKN) Kelompok 224 hadir dengan pendekatan partisipatif berbasis pemberdayaan masyarakat Desa Mekarjaya.
+                    </p>
+                </div>
+
+                <div class="grid lg:grid-cols-3 gap-8 items-stretch">
+                    
+                    <!-- Card 1: Tema & Ekotheologi -->
+                    <div class="bg-white p-8 rounded-3xl border border-emerald-100 shadow-card flex flex-col justify-between hover:border-kknSage transition">
+                        <div>
+                            <div class="w-12 h-12 bg-kknGreenLight rounded-2xl flex items-center justify-center text-emerald-800 text-xl font-bold mb-6">
+                                🌱
+                            </div>
+                            <h3 class="text-xl font-bold heading-font text-kknDarkGreen mb-3">Ekotheologi Berbasis Rahmatan Lil ‘Alamin</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Memadukan pemahaman keagamaan yang inklusif dengan kepedulian ekologis. Kami mengedukasi pengelolaan sampah, pembuatan eco-enzyme, eco-print, hingga hemat energi sebagai wujud ibadah menjaga kelestarian alam.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-100 flex items-center text-xs font-semibold text-emerald-700">
+                            <span>Pendekatan Holistik & Berkelanjutan</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 2: Metode SISDAMAS -->
+                    <div class="bg-white p-8 rounded-3xl border border-emerald-100 shadow-card flex flex-col justify-between hover:border-kknPink transition">
+                        <div>
+                            <div class="w-12 h-12 bg-kknPink rounded-2xl flex items-center justify-center text-pink-700 text-xl font-bold mb-6">
+                                🤝
+                            </div>
+                            <h3 class="text-xl font-bold heading-font text-kknDarkGreen mb-3">Metode SISDAMAS</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                (Sistem Pemberdayaan Masyarakat) — Mahasiswa tidak hadir sebagai "guru", melainkan sebagai fasilitator yang mendengar, memetakan potensi bersama warga, dan merancang solusi secara gotong royong.
+                            </p>
+                        </div>
+                        <div class="mt-6 pt-6 border-t border-slate-100 flex items-center text-xs font-semibold text-pink-600">
+                            <span>Masyarakat Sebagai Subjek Utamaprogram</span>
+                        </div>
+                    </div>
+
+                    <!-- Card 3: Lokasi & Demografi (Visual Map Card) -->
+                    <div class="bg-gradient-to-br from-kknDarkGreen to-emerald-950 p-8 rounded-3xl text-white shadow-float flex flex-col justify-between relative overflow-hidden">
+                        <div class="absolute -right-10 -bottom-10 w-40 h-40 bg-emerald-500/20 rounded-full blur-xl pointer-events-none"></div>
+                        <div>
+                            <div class="inline-block px-3 py-1 bg-emerald-700/60 rounded-full text-[11px] font-semibold tracking-wider text-emerald-200 mb-4">
+                                LOKASI PENGABDIAN
+                            </div>
+                            <h3 class="text-2xl font-bold heading-font mb-2">Desa Mekarjaya</h3>
+                            <p class="text-emerald-100/80 text-sm">Kecamatan Sukaluyu, Kabupaten Cianjur</p>
+                            
+                            <div class="mt-6 space-y-3 text-xs text-emerald-100/90">
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-map-pin w-5 text-emerald-400"></i>
+                                    <span>Wilayah agraris & pemukiman ramah warga</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-bullseye w-5 text-emerald-400"></i>
+                                    <span>Fokus: Lingkungan, Pendidikan & Umkm</span>
+                                </div>
+                                <div class="flex items-center">
+                                    <i class="fa-solid fa-calendar w-5 text-emerald-400"></i>
+                                    <span>Periode KKN 2026</span>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="mt-8">
+                            <button onclick="openModal('mapModal')" class="w-full py-3 bg-white/10 hover:bg-white/20 text-white rounded-xl text-xs font-semibold border border-white/20 transition flex items-center justify-center">
+                                <i class="fa-solid fa-map-marked-alt mr-2"></i> Buka Visual Peta Desa
+                            </button>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- TEAM / ANGGOTA KKN SECTION -->
+        <section id="team" class="py-20 bg-emerald-50/40 border-t border-emerald-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Meet The Team</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">14 Jiwa, Satu Keluarga KKN 224</h2>
+                        <p class="text-slate-600 text-sm mt-1">Beragam latar belakang jurusan yang saling melengkapi di Desa Mekarjaya.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <button onclick="openAddMemberModal()" class="px-4 py-2 bg-kknDarkGreen text-white text-xs font-semibold rounded-xl hover:bg-emerald-900 transition flex items-center">
+                            <i class="fa-solid fa-user-plus mr-2"></i> Tambah / Edit Anggota
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Member Cards Grid -->
+                <div id="members-grid" class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Cards dynamically rendered via JavaScript -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- SIKLUS SISDAMAS SECTION -->
+        <section id="siklus" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Metodologi Pengabdian</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">4 Siklus, Satu Perjalanan</h2>
+                    <p class="text-slate-600 text-sm mt-2">Setiap tahap SISDAMAS dirancang untuk memastikan keberlanjutan dampak di Desa Mekarjaya.</p>
+                </div>
+
+                <!-- Timeline Container -->
+                <div class="space-y-8 relative before:hidden lg:before:block lg:before:absolute lg:before:left-1/2 lg:before:-translate-x-1/2 lg:before:top-0 lg:before:bottom-0 lg:before:w-1 lg:before:bg-kknSage/60">
+                    
+                    <!-- Siklus I -->
+                    <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+                        <div class="lg:text-right space-y-3 bg-white p-6 sm:p-8 rounded-3xl border border-emerald-100 shadow-card">
+                            <span class="px-3 py-1 bg-kknGreenLight text-kknDarkGreen text-xs font-extrabold rounded-full">SIKLUS I</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Observasi & Pengenalan Lapangan</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Pengenalan lokasi, silaturahmi ke kepala desa, tokoh masyarakat, serta observasi awal kondisi lingkungan dan sosial ekonomi warga Desa Mekarjaya.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-2 justify-start lg:justify-end text-[11px] font-semibold text-emerald-800">
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📍 Desa Mekarjaya</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📅 Minggu 1</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">🔍 Silaturahmi Tokoh</span>
+                            </div>
+                        </div>
+                        <div class="polaroid">
+                            <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=800&q=80" alt="Siklus 1" class="w-full h-48 object-cover rounded-xl" onerror="this.src='https://placehold.co/600x400/DFF3DC/315C45?text=Siklus+1'">
+                        </div>
+                    </div>
+
+                    <!-- Siklus II -->
+                    <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+                        <div class="lg:order-2 space-y-3 bg-white p-6 sm:p-8 rounded-3xl border border-emerald-100 shadow-card">
+                            <span class="px-3 py-1 bg-kknPink text-pink-800 text-xs font-extrabold rounded-full">SIKLUS II</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Pemetaan & Rembuk Warga</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Pelaksanaan pemetaan wilayah secara partisipatif, diskusi kelompok terarah (FGD), serta Rembuk Warga untuk menyepakati prioritas program kerja berbasis ekotheologi.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-2 text-[11px] font-semibold text-emerald-800">
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📍 Balai Desa & RT/RW</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📅 Minggu 2</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">🗣️ Rembuk Warga</span>
+                            </div>
+                        </div>
+                        <div class="lg:order-1 polaroid">
+                            <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=800&q=80" alt="Siklus 2" class="w-full h-48 object-cover rounded-xl" onerror="this.src='https://placehold.co/600x400/F8C8D8/315C45?text=Siklus+2'">
+                        </div>
+                    </div>
+
+                    <!-- Siklus III -->
+                    <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+                        <div class="lg:text-right space-y-3 bg-white p-6 sm:p-8 rounded-3xl border border-emerald-100 shadow-card">
+                            <span class="px-3 py-1 bg-kknPeach text-amber-900 text-xs font-extrabold rounded-full">SIKLUS III</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Pelaksanaan Program Kerja</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Eksekusi seluruh program unggulan: workshop Eco-Enzyme, Eco-Print, pembuatan kompor hemat energi (Rocket Stove), edukasi sekolah, serta pendampingan legalitas UMKM (NIB/NPWP).
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-2 justify-start lg:justify-end text-[11px] font-semibold text-emerald-800">
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📍 Posko & Sekolah</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📅 Minggu 3 - 4</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">🚀 Action Plan</span>
+                            </div>
+                        </div>
+                        <div class="polaroid">
+                            <img src="https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=800&q=80" alt="Siklus 3" class="w-full h-48 object-cover rounded-xl" onerror="this.src='https://placehold.co/600x400/FFD9C7/315C45?text=Siklus+3'">
+                        </div>
+                    </div>
+
+                    <!-- Siklus IV -->
+                    <div class="relative grid lg:grid-cols-2 gap-8 items-center">
+                        <div class="lg:order-2 space-y-3 bg-white p-6 sm:p-8 rounded-3xl border border-emerald-100 shadow-card">
+                            <span class="px-3 py-1 bg-amber-200 text-amber-900 text-xs font-extrabold rounded-full">SIKLUS IV</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Evaluasi, Refleksi & Penarikan</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Penyusunan laporan akhir, pameran hasil pengabdian, penyerahan kenang-kenangan keberlanjutan program kepada desa, serta acara perpisahan haru bersama warga.
+                            </p>
+                            <div class="pt-2 flex flex-wrap gap-2 text-[11px] font-semibold text-emerald-800">
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📍 Lapangan Desa</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">📅 Minggu 5</span>
+                                <span class="bg-slate-100 px-2.5 py-1 rounded-lg">🎓 Farewell</span>
+                            </div>
+                        </div>
+                        <div class="lg:order-1 polaroid">
+                            <img src="https://images.unsplash.com/photo-1511632765486-a01980e01a18?auto=format&fit=crop&w=800&q=80" alt="Siklus 4" class="w-full h-48 object-cover rounded-xl" onerror="this.src='https://placehold.co/600x400/FFF9F2/315C45?text=Siklus+4'">
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PROGRAM KERJA KAMI SECTION -->
+        <section id="program" class="py-20 bg-emerald-50/40 border-t border-emerald-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Aksi Nyata</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Program Kerja Utama</h2>
+                        <p class="text-slate-600 text-sm mt-1">Inisiatif nyata berbasis kebutuhan dan pemberdayaan masyarakat Desa Mekarjaya.</p>
+                    </div>
+                    
+                    <!-- Program Category Filters & Add Button -->
+                    <div class="mt-4 md:mt-0 flex flex-wrap items-center gap-2">
+                        <button onclick="filterPrograms('all')" class="prog-filter-btn active px-3 py-1.5 text-xs rounded-xl font-semibold bg-kknDarkGreen text-white">Semua</button>
+                        <button onclick="filterPrograms('lingkungan')" class="prog-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">🌱 Lingkungan</button>
+                        <button onclick="filterPrograms('pendidikan')" class="prog-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">📚 Pendidikan</button>
+                        <button onclick="filterPrograms('pemberdayaan')" class="prog-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">💡 Pemberdayaan</button>
+                        <button onclick="filterPrograms('keagamaan')" class="prog-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">🕌 Keagamaan</button>
+                    </div>
+                </div>
+
+                <!-- Program Cards Grid -->
+                <div id="programs-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Program Cards dynamically inserted here -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- KEGIATAN MINGGUAN SECTION (SCRAPBOOK JOURNAL) -->
+        <section id="weeks" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Scrapbook Digital</span>
+                    <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Our Weeks in Mekarjaya</h2>
+                    <p class="text-slate-600 text-sm mt-2">Catatan cerita per minggu yang merekam dinamika, tawa, dan kerja keras bersama.</p>
+                </div>
+
+                <!-- Week Cards List -->
+                <div class="space-y-12">
+                    
+                    <!-- Week 1 -->
+                    <div class="bg-white p-8 rounded-3xl border border-emerald-100 shadow-card grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="px-3 py-1 bg-kknGreenLight text-kknDarkGreen text-xs font-extrabold rounded-full">WEEK 01</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Adaptasi & Pengenalan Wilayah</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Minggu pertama diisi dengan sowan ke balai desa, bertegur sapa dengan para RT/RW, survei fasilitas desa, dan aklimatisasi kehidupan sehari-hari di posko KKN 224.
+                            </p>
+                            <div class="text-xs font-medium text-slate-500 space-y-1">
+                                <p><i class="fa-regular fa-calendar mr-2 text-emerald-600"></i> 20 Juli - 26 Juli 2026</p>
+                                <p><i class="fa-solid fa-location-dot mr-2 text-emerald-600"></i> Seluruh Wilayah Desa Mekarjaya</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                            <div class="polaroid transform -rotate-2">
+                                <img src="https://images.unsplash.com/photo-1517486808906-6ca8b3f04846?auto=format&fit=crop&w=600&q=80" alt="Week 1 Img 1" class="rounded-lg h-36 w-full object-cover" onerror="this.src='https://placehold.co/400x300/DFF3DC/315C45?text=Minggu+1'">
+                                <p class="text-[11px] font-semibold text-center mt-2 text-slate-700">Sowan Perdana Kepala Desa</p>
+                            </div>
+                            <div class="polaroid transform rotate-2">
+                                <img src="https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" alt="Week 1 Img 2" class="rounded-lg h-36 w-full object-cover" onerror="this.src='https://placehold.co/400x300/F8C8D8/315C45?text=Posko+KKN'">
+                                <p class="text-[11px] font-semibold text-center mt-2 text-slate-700">Breafing Posko Malam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 2 -->
+                    <div class="bg-white p-8 rounded-3xl border border-emerald-100 shadow-card grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4 lg:order-2">
+                            <span class="px-3 py-1 bg-kknPink text-pink-800 text-xs font-extrabold rounded-full">WEEK 02</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Pemetaan & Discussion Rembuk</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Mendengar aspirasi kelompok pemuda, ibu-ibu PKK, dan pengurus DKM. Menemukan isu krusial seputar sampah limbah rumah tangga dan potensi UMKM lokal.
+                            </p>
+                            <div class="text-xs font-medium text-slate-500 space-y-1">
+                                <p><i class="fa-regular fa-calendar mr-2 text-emerald-600"></i> 27 Juli - 02 Agustus 2026</p>
+                                <p><i class="fa-solid fa-location-dot mr-2 text-emerald-600"></i> Aula Desa & Masjid Mekarjaya</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 lg:order-1 grid grid-cols-2 gap-4">
+                            <div class="polaroid transform rotate-1">
+                                <img src="https://images.unsplash.com/photo-1531482615713-2afd69097998?auto=format&fit=crop&w=600&q=80" alt="Week 2 Img 1" class="rounded-lg h-36 w-full object-cover" onerror="this.src='https://placehold.co/400x300/BFE8C1/315C45?text=FGD+Warga'">
+                                <p class="text-[11px] font-semibold text-center mt-2 text-slate-700">Diskusi Bersama Tokoh</p>
+                            </div>
+                            <div class="polaroid transform -rotate-2">
+                                <img src="https://images.unsplash.com/photo-1427504494785-3a9ca7044f45?auto=format&fit=crop&w=600&q=80" alt="Week 2 Img 2" class="rounded-lg h-36 w-full object-cover" onerror="this.src='https://placehold.co/400x300/FFD9C7/315C45?text=Survei+Lingkungan'">
+                                <p class="text-[11px] font-semibold text-center mt-2 text-slate-700">Survei Lahan Tanam</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Week 3 & 4 Combined summary -->
+                    <div class="bg-white p-8 rounded-3xl border border-emerald-100 shadow-card grid lg:grid-cols-12 gap-8 items-center">
+                        <div class="lg:col-span-5 space-y-4">
+                            <span class="px-3 py-1 bg-kknPeach text-amber-900 text-xs font-extrabold rounded-full">WEEK 03 - 04</span>
+                            <h3 class="text-2xl font-bold heading-font text-kknDarkGreen">Eksekusi Program Berkelanjutan</h3>
+                            <p class="text-slate-600 text-sm leading-relaxed">
+                                Puncak kegiatan! Pelatihan Eco-Print bersama ibu PKK, pembuatan Rocket Stove ramah kantong, mengajar di MDTA/SD, serta sosialisasi anti-bullying.
+                            </p>
+                            <div class="text-xs font-medium text-slate-500 space-y-1">
+                                <p><i class="fa-regular fa-calendar mr-2 text-emerald-600"></i> 03 Agustus - 16 Agustus 2026</p>
+                                <p><i class="fa-solid fa-location-dot mr-2 text-emerald-600"></i> Sekolah & Posko KKN</p>
+                            </div>
+                        </div>
+                        <div class="lg:col-span-7 grid grid-cols-2 gap-4">
+                            <div class="polaroid transform -rotate-1">
+                                <img src="https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" alt="Week 3 Img" class="rounded-lg h-36 w-full object-cover" onerror="this.src='https://placehold.co/400x300/DFF3DC/315C45?text=EcoPrint'">
+                                <p class="text-[11px] font-semibold text-center mt-2 text-slate-700">Workshop Eco-Print</p>
+                            </div>
+                            <div class="polaroid transform rotate-2">
+                                <img src="https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" alt="Week 4 Img" class="rounded-lg h-36 w-full object-cover" onerror="this.src='https://placehold.co/400x300/F8C8D8/315C45?text=Mengajar'">
+                                <p class="text-[11px] font-semibold text-center mt-2 text-slate-700">Mengajar Adik-adik SD</p>
+                            </div>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+        </section>
+
+        <!-- BERITA ACARA & DOKUMEN SECTION -->
+        <section id="berita" class="py-20 bg-emerald-50/40 border-t border-emerald-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Arsip Legal & Berita</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Berita Acara & Dokumen Kegiatan</h2>
+                        <p class="text-slate-600 text-sm mt-1">Dokumentasi administrasi dan rilis pers resmi KKN 224.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <button onclick="openModal('addDocumentModal')" class="px-4 py-2 bg-kknDarkGreen text-white text-xs font-semibold rounded-xl hover:bg-emerald-900 transition flex items-center">
+                            <i class="fa-solid fa-file-circle-plus mr-2"></i> Tambah Dokumen / Berita
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Documents Grid -->
+                <div id="documents-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+                    <!-- Rendered dynamically -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- VIDEO GALLERY SECTION ("Captured in Motion") -->
+        <section id="video" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Sinematik KKN</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Captured in Motion</h2>
+                        <p class="text-slate-600 text-sm mt-1">Video profil, rekapitulasi siklus, dan momen berkesan dalam format audiovisual.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <button onclick="openModal('addVideoModal')" class="px-4 py-2 bg-kknDarkGreen text-white text-xs font-semibold rounded-xl hover:bg-emerald-900 transition flex items-center">
+                            <i class="fa-solid fa-video-slash mr-2"></i> Upload Video Link
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Video Grid -->
+                <div id="video-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Rendered dynamically -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ARTIKEL & PROSIDING SECTION -->
+        <section id="artikel" class="py-20 bg-emerald-50/40 border-t border-emerald-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-12">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Publikasi Ilmiah & Artikel</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Knowledge & Publication</h2>
+                        <p class="text-slate-600 text-sm mt-1">Karya tulis mahasiswa, artikel populer, dan prosiding pengabdian masyarakat.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <button onclick="openModal('addArticleModal')" class="px-4 py-2 bg-kknDarkGreen text-white text-xs font-semibold rounded-xl hover:bg-emerald-900 transition flex items-center">
+                            <i class="fa-solid fa-pen-nib mr-2"></i> Tulis / Upload Artikel
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Articles Grid -->
+                <div id="articles-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Rendered dynamically -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- DAILY LOGBOOK SECTION -->
+        <section id="logbook" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col lg:flex-row lg:items-end justify-between mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Catatan Harian</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Daily Logbook Interaktif</h2>
+                        <p class="text-slate-600 text-sm mt-1">Rekam jejak aktivitas harian anggota KKN 224 selama 35 hari pengabdian.</p>
+                    </div>
+                    
+                    <!-- Search & Controls -->
+                    <div class="mt-4 lg:mt-0 flex flex-col sm:flex-row gap-3">
+                        <div class="relative">
+                            <input type="text" id="logbook-search" onkeyup="filterLogbook()" placeholder="Cari kegiatan/lokasi..." class="w-full sm:w-64 pl-9 pr-4 py-2 bg-white border border-emerald-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-kknDarkGreen">
+                            <i class="fa-solid fa-magnifying-glass absolute left-3 top-2.5 text-slate-400 text-xs"></i>
+                        </div>
+                        <button onclick="openModal('addLogbookModal')" class="px-4 py-2 bg-kknDarkGreen text-white text-xs font-semibold rounded-xl hover:bg-emerald-900 transition flex items-center justify-center">
+                            <i class="fa-solid fa-calendar-plus mr-2"></i> Tambah Logbook
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Logbook Timeline Container -->
+                <div id="logbook-timeline" class="space-y-4">
+                    <!-- Rendered dynamically -->
+                </div>
+
+            </div>
+        </section>
+
+        <!-- ATTENDANCE / ABSENSI SECTION -->
+        <section id="absensi" class="py-20 bg-emerald-50/40 border-t border-emerald-900/5">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Kedisiplinan Kelompok</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Rekapitulasi Absensi</h2>
+                        <p class="text-slate-600 text-sm mt-1">Data statistik tingkat kehadiran 14 anggota KKN 224 JAYANTARA.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0">
+                        <input type="text" id="attendance-search" onkeyup="filterAttendance()" placeholder="Filter nama anggota..." class="px-4 py-2 bg-white border border-emerald-200 rounded-xl text-xs focus:outline-none focus:ring-2 focus:ring-kknDarkGreen">
+                    </div>
+                </div>
+
+                <!-- Overall Attendance Stats Summary Card -->
+                <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 mb-8">
+                    <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+                        <span class="text-xs font-semibold text-slate-500">Total Anggota</span>
+                        <p class="text-2xl font-bold text-kknDarkGreen mt-1" id="att-total-members">14</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+                        <span class="text-xs font-semibold text-slate-500">Rata-rata Kehadiran</span>
+                        <p class="text-2xl font-bold text-emerald-600 mt-1" id="att-avg-percentage">98.5%</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+                        <span class="text-xs font-semibold text-slate-500">Total Izin / Sakit</span>
+                        <p class="text-2xl font-bold text-amber-600 mt-1" id="att-total-izin">5</p>
+                    </div>
+                    <div class="bg-white p-4 rounded-2xl border border-emerald-100 shadow-sm text-center">
+                        <span class="text-xs font-semibold text-slate-500">Status Kelompok</span>
+                        <p class="text-2xl font-bold text-emerald-700 mt-1">Sangat Baik</p>
+                    </div>
+                </div>
+
+                <!-- Modern Table Container -->
+                <div class="bg-white rounded-3xl border border-emerald-100 shadow-card overflow-hidden">
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left text-xs">
+                            <thead class="bg-kknSage/30 text-kknDarkGreen font-bold uppercase tracking-wider">
+                                <tr>
+                                    <th class="px-6 py-4">Anggota</th>
+                                    <th class="px-6 py-4">Posisi</th>
+                                    <th class="px-6 py-4 text-center">Hadir (Hari)</th>
+                                    <th class="px-6 py-4 text-center">Izin</th>
+                                    <th class="px-6 py-4 text-center">Sakit</th>
+                                    <th class="px-6 py-4 text-center">Alpa</th>
+                                    <th class="px-6 py-4">Persentase Kehadiran</th>
+                                </tr>
+                            </thead>
+                            <tbody id="attendance-tbody" class="divide-y divide-emerald-50">
+                                <!-- Rendered dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+            </div>
+        </section>
+
+        <!-- PHOTO GALLERY SECTION ("Little Moments, Big Memories") -->
+        <section id="gallery" class="py-20 relative">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                
+                <div class="flex flex-col md:flex-row md:items-end justify-between mb-10">
+                    <div>
+                        <span class="text-xs font-extrabold uppercase tracking-widest text-emerald-700 bg-kknSage/40 px-3 py-1 rounded-full">Galeri Kenangan</span>
+                        <h2 class="text-3xl sm:text-4xl font-extrabold heading-font text-kknDarkGreen mt-3">Little Moments, Big Memories</h2>
+                        <p class="text-slate-600 text-sm mt-1">Kumpulan dokumentasi visual perjalanan hangat di Desa Mekarjaya.</p>
+                    </div>
+                    <div class="mt-4 md:mt-0 flex flex-wrap gap-2">
+                        <button onclick="filterGallery('all')" class="gal-filter-btn active px-3 py-1.5 text-xs rounded-xl font-semibold bg-kknDarkGreen text-white">Semua</button>
+                        <button onclick="filterGallery('people')" class="gal-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">People</button>
+                        <button onclick="filterGallery('community')" class="gal-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">Community</button>
+                        <button onclick="filterGallery('programs')" class="gal-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">Programs</button>
+                        <button onclick="filterGallery('bts')" class="gal-filter-btn px-3 py-1.5 text-xs rounded-xl font-semibold bg-white text-emerald-900 border border-emerald-200">Behind The Scenes</button>
+                        <button onclick="openModal('addPhotoModal')" class="px-3 py-1.5 text-xs rounded-xl font-semibold bg-kknPink hover:bg-pink-300 text-slate-900 shadow-sm">
+                            <i class="fa-solid fa-cloud-arrow-up mr-1"></i> Upload Foto
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Masonry Grid -->
+                <div id="gallery-grid" class="columns-1 sm:columns-2 lg:columns-3 gap-6 space-y-6">
+                    <!-- Gallery items rendered dynamically -->
+                </div>
+
+            </div>
+        </section>
+
+    </main>
+
+    <!-- FOOTER SECTION -->
+    <footer class="bg-gradient-to-br from-kknDeepGreen via-kknDarkGreen to-emerald-950 text-white py-16 border-t border-emerald-900">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-12 gap-10">
+                
+                <!-- Left Branding & Quote -->
+                <div class="md:col-span-6 space-y-4">
+                    <div class="flex items-center space-x-3">
+                        <div class="w-10 h-10 rounded-xl bg-kknSage flex items-center justify-center text-kknDarkGreen font-bold text-xl">
+                            🌱
+                        </div>
+                        <span class="text-2xl font-extrabold heading-font tracking-tight text-emerald-100">KKN 224 JAYANTARA</span>
+                    </div>
+                    
+                    <p class="text-base font-accent font-semibold italic text-emerald-200 max-w-md">
+                        “Setiap langkah meninggalkan cerita, setiap pengabdian meninggalkan makna.”
+                    </p>
+                    
+                    <p class="text-xs text-emerald-200/70 leading-relaxed max-w-lg">
+                        Arsip digital ini disusun sebagai laporan pertanggungjawaban sekaligus memoar perjalanan mahasiswa KKN 224 dalam membumikan nilai-nilai ekotheologi di Desa Mekarjaya, Kecamatan Sukaluyu, Kabupaten Cianjur.
+                    </p>
+                </div>
+
+                <!-- Middle Fast Nav -->
+                <div class="md:col-span-3 space-y-3 text-xs text-emerald-200/90">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Navigasi Utama</h4>
+                    <p><a href="#hero" class="hover:text-white transition">Beranda Utama</a></p>
+                    <p><a href="#about" class="hover:text-white transition">Tentang Ekotheologi & SISDAMAS</a></p>
+                    <p><a href="#team" class="hover:text-white transition">Profil 14 Anggota Kelompok</a></p>
+                    <p><a href="#siklus" class="hover:text-white transition">4 Siklus Perjalanan</a></p>
+                    <p><a href="#program" class="hover:text-white transition">Program Kerja Utama</a></p>
+                    <p><a href="#logbook" class="hover:text-white transition">Daily Logbook Harian</a></p>
+                </div>
+
+                <!-- Right Location & Info -->
+                <div class="md:col-span-3 space-y-3 text-xs text-emerald-200/90">
+                    <h4 class="text-sm font-bold text-white uppercase tracking-wider mb-2">Lokasi & Pengabdian</h4>
+                    <p><i class="fa-solid fa-location-dot w-4 text-emerald-400"></i> Desa Mekarjaya</p>
+                    <p><i class="fa-solid fa-map-marked w-4 text-emerald-400"></i> Kecamatan Sukaluyu</p>
+                    <p><i class="fa-solid fa-city w-4 text-emerald-400"></i> Kabupaten Cianjur, Jawa Barat</p>
+                    <p><i class="fa-solid fa-calendar w-4 text-emerald-400"></i> Periode Pengabdian KKN 2026</p>
+
+                    <div class="pt-4 flex space-x-3 text-lg text-emerald-200">
+                        <a href="#" title="Instagram" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-brands fa-instagram"></i></a>
+                        <a href="#" title="YouTube" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-brands fa-youtube"></i></a>
+                        <a href="#" title="Email" class="w-8 h-8 rounded-lg bg-white/10 hover:bg-white/20 flex items-center justify-center transition"><i class="fa-solid fa-envelope"></i></a>
+                    </div>
+                </div>
+
+            </div>
+
+            <div class="mt-12 pt-8 border-t border-emerald-900/60 flex flex-col sm:flex-row justify-between items-center text-[11px] text-emerald-300/60">
+                <p>© 2026 KKN 224 JAYANTARA Desa Mekarjaya. Hak Cipta Dilindungi.</p>
+                <p class="mt-2 sm:mt-0">Dibuat dengan penuh rasa cinta & semangat pengabdian.</p>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- ==================== MODALS ==================== -->
+
+    <!-- GENERAL ADD CONTENT MODAL HUB -->
+    <div id="addContentModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Tambah Konten Live</h3>
+                <button onclick="closeModal('addContentModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <p class="text-xs text-slate-500">Pilih jenis data yang ingin Anda tambahkan langsung ke website ini:</p>
+            
+            <div class="grid grid-cols-2 gap-3 pt-2">
+                <button onclick="closeModal('addContentModal'); openModal('addPhotoModal');" class="p-4 rounded-2xl border border-emerald-100 hover:border-kknSage bg-emerald-50/40 text-left hover:shadow-md transition">
+                    <div class="text-2xl mb-1">📸</div>
+                    <p class="text-xs font-bold text-kknDarkGreen">Upload Foto</p>
+                    <p class="text-[10px] text-slate-500">Galeri kenangan</p>
+                </button>
+                <button onclick="closeModal('addContentModal'); openModal('addArticleModal');" class="p-4 rounded-2xl border border-pink-100 hover:border-kknPink bg-pink-50/40 text-left hover:shadow-md transition">
+                    <div class="text-2xl mb-1">📝</div>
+                    <p class="text-xs font-bold text-kknDarkGreen">Tulis Artikel</p>
+                    <p class="text-[10px] text-slate-500">Jurnal & Berita</p>
+                </button>
+                <button onclick="closeModal('addContentModal'); openModal('addVideoModal');" class="p-4 rounded-2xl border border-amber-100 hover:border-kknPeach bg-amber-50/40 text-left hover:shadow-md transition">
+                    <div class="text-2xl mb-1">🎥</div>
+                    <p class="text-xs font-bold text-kknDarkGreen">Link Video</p>
+                    <p class="text-[10px] text-slate-500">YouTube embed</p>
+                </button>
+                <button onclick="closeModal('addContentModal'); openModal('addLogbookModal');" class="p-4 rounded-2xl border border-emerald-100 hover:border-kknSage bg-emerald-50/40 text-left hover:shadow-md transition">
+                    <div class="text-2xl mb-1">📖</div>
+                    <p class="text-xs font-bold text-kknDarkGreen">Logbook Harian</p>
+                    <p class="text-[10px] text-slate-500">Catatan kegiatan</p>
+                </button>
+                <button onclick="closeModal('addContentModal'); openModal('addDocumentModal');" class="p-4 rounded-2xl border border-slate-200 hover:border-slate-400 bg-slate-50 text-left hover:shadow-md transition col-span-2">
+                    <div class="text-2xl mb-1">📄</div>
+                    <p class="text-xs font-bold text-kknDarkGreen">Berita Acara / Dokumen Resmi</p>
+                    <p class="text-[10px] text-slate-500">File atau laporan tertulis</p>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 1: ADD PHOTO -->
+    <div id="addPhotoModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Upload Foto Ke Galeri</h3>
+                <button onclick="closeModal('addPhotoModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handlePhotoUpload(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Judul Foto</label>
+                    <input type="text" id="photo-title" required placeholder="Contoh: Kerja Bakti Bersama Warga" class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-kknDarkGreen">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Kategori</label>
+                    <select id="photo-category" class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-kknDarkGreen">
+                        <option value="people">People (Anggota / Warga)</option>
+                        <option value="community">Community (Masyarakat)</option>
+                        <option value="programs">Programs (Program Kerja)</option>
+                        <option value="bts">Behind The Scenes</option>
+                    </select>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">URL Foto atau Upload Gambar</label>
+                    <input type="url" id="photo-url" placeholder="https://..." class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-kknDarkGreen mb-2">
+                    <p class="text-[10px] text-slate-400 mb-1">atau pilih file dari perangkat:</p>
+                    <input type="file" id="photo-file" accept="image/*" onchange="handleFileSelect(event, 'photo-url')" class="w-full text-xs text-slate-500 file:mr-2 file:py-1.5 file:px-3 file:rounded-xl file:border-0 file:bg-kknSage/60 file:text-kknDarkGreen font-semibold">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Keterangan Singkat</label>
+                    <textarea id="photo-caption" rows="2" placeholder="Cerita singkat di balik foto..." class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-kknDarkGreen"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-kknDarkGreen text-white rounded-xl font-bold hover:bg-emerald-900 transition">Simpan Foto</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 2: ADD ARTICLE -->
+    <div id="addArticleModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-lg w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Tulis / Input Artikel Prosiding</h3>
+                <button onclick="closeModal('addArticleModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleArticleSubmit(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Judul Artikel / Prosiding</label>
+                    <input type="text" id="art-title" required placeholder="Judul tulisan..." class="w-full p-2.5 border rounded-xl focus:ring-2 focus:ring-kknDarkGreen">
+                </div>
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-semibold mb-1">Penulis</label>
+                        <input type="text" id="art-author" required placeholder="Nama Mahasiswa / Tim" class="w-full p-2.5 border rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1">Kategori</label>
+                        <select id="art-category" class="w-full p-2.5 border rounded-xl">
+                            <option value="Jurnal">Jurnal Pengabdian</option>
+                            <option value="Opini">Opini / Popular</option>
+                            <option value="Prosiding">Prosiding Semnas</option>
+                        </select>
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">URL Gambar Sampul</label>
+                    <input type="url" id="art-image" placeholder="https://..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Abstrak / Ringkasan Singkat</label>
+                    <textarea id="art-abstract" rows="3" required placeholder="Ringkasan isi artikel..." class="w-full p-2.5 border rounded-xl"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Link Download File PDF (Opsional)</label>
+                    <input type="text" id="art-pdf" placeholder="Link GDrive atau PDF URL..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <button type="submit" class="w-full py-3 bg-kknDarkGreen text-white rounded-xl font-bold hover:bg-emerald-900 transition">Publikasikan Artikel</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 3: ADD VIDEO -->
+    <div id="addVideoModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Upload Link Video</h3>
+                <button onclick="closeModal('addVideoModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleVideoSubmit(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Judul Video</label>
+                    <input type="text" id="vid-title" required placeholder="Contoh: Video Profil Desa Mekarjaya" class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">YouTube URL / Video ID</label>
+                    <input type="text" id="vid-url" required placeholder="https://www.youtube.com/watch?v=..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Kategori Siklus / Kegiatan</label>
+                    <select id="vid-category" class="w-full p-2.5 border rounded-xl">
+                        <option value="Video Profil">Video Profil</option>
+                        <option value="Siklus I">Siklus I</option>
+                        <option value="Siklus II">Siklus II</option>
+                        <option value="Siklus III">Siklus III</option>
+                        <option value="Siklus IV">Siklus IV</option>
+                        <option value="Program Kerja">Program Kerja</option>
+                    </select>
+                </div>
+                <button type="submit" class="w-full py-3 bg-kknDarkGreen text-white rounded-xl font-bold hover:bg-emerald-900 transition">Simpan Video</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 4: ADD LOGBOOK -->
+    <div id="addLogbookModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Tambah Logbook Harian</h3>
+                <button onclick="closeModal('addLogbookModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleLogbookSubmit(event)" class="space-y-3 text-xs">
+                <div class="grid grid-cols-2 gap-2">
+                    <div>
+                        <label class="block font-semibold mb-1">Tanggal</label>
+                        <input type="date" id="log-date" required class="w-full p-2.5 border rounded-xl">
+                    </div>
+                    <div>
+                        <label class="block font-semibold mb-1">Hari Ke-</label>
+                        <input type="number" id="log-day" placeholder="Contoh: 15" required class="w-full p-2.5 border rounded-xl">
+                    </div>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Nama Kegiatan</label>
+                    <input type="text" id="log-title" required placeholder="Nama kegiatan utama..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Lokasi</label>
+                    <input type="text" id="log-location" required placeholder="Desa Mekarjaya..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Deskripsi Kegiatan</label>
+                    <textarea id="log-desc" rows="3" required placeholder="Penjelasan aktivitas harian..." class="w-full p-2.5 border rounded-xl"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-kknDarkGreen text-white rounded-xl font-bold hover:bg-emerald-900 transition">Simpan Logbook</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 5: ADD DOCUMENT / BERITA ACARA -->
+    <div id="addDocumentModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Tambah Berita Acara / Dokumen</h3>
+                <button onclick="closeModal('addDocumentModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleDocumentSubmit(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Judul Berita Acara / Dokumen</label>
+                    <input type="text" id="doc-title" required placeholder="Berita Acara Rembuk Warga RW 02" class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Tanggal Kegiatan</label>
+                    <input type="date" id="doc-date" required class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Deskripsi Ringkas</label>
+                    <textarea id="doc-desc" rows="2" required placeholder="Penjelasan ringkas dokumen..." class="w-full p-2.5 border rounded-xl"></textarea>
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Link File / Download URL</label>
+                    <input type="text" id="doc-link" placeholder="Link Google Drive atau PDF..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <button type="submit" class="w-full py-3 bg-kknDarkGreen text-white rounded-xl font-bold hover:bg-emerald-900 transition">Simpan Dokumen</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 6: MEMBER DETAIL & EDIT MODAL -->
+    <div id="memberDetailModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float relative">
+            <button onclick="closeModal('memberDetailModal')" class="absolute top-4 right-4 text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            <div class="text-center pt-2">
+                <img id="modal-member-img" src="" class="w-24 h-24 rounded-full mx-auto object-cover border-4 border-kknSage shadow-md mb-3" alt="Member Photo">
+                <h3 id="modal-member-name" class="text-xl font-extrabold heading-font text-kknDarkGreen"></h3>
+                <span id="modal-member-role" class="inline-block bg-kknPink text-pink-800 text-xs font-bold px-3 py-1 rounded-full mt-1"></span>
+                <p id="modal-member-dept" class="text-xs text-slate-500 font-semibold mt-1"></p>
+                <div class="w-12 h-1 bg-kknSage/60 mx-auto my-4 rounded-full"></div>
+                <p id="modal-member-desc" class="text-xs text-slate-600 leading-relaxed px-4"></p>
+            </div>
+        </div>
+    </div>
+
+    <!-- MODAL 7: ADD / EDIT MEMBER -->
+    <div id="addMemberModal" class="fixed inset-0 z-50 hidden bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-md w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <h3 class="text-lg font-bold text-kknDarkGreen">Tambah / Edit Anggota KKN</h3>
+                <button onclick="closeModal('addMemberModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <form onsubmit="handleMemberSubmit(event)" class="space-y-3 text-xs">
+                <div>
+                    <label class="block font-semibold mb-1">Nama Lengkap</label>
+                    <input type="text" id="mem-name" required placeholder="Nama Mahasiswa" class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Jabatan / Posisi</label>
+                    <input type="text" id="mem-role" required placeholder="Contoh: Ketua / Bendahara / Divisi Humas" class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Jurusan / Program Studi</label>
+                    <input type="text" id="mem-dept" required placeholder="Contoh: Teknik Informatika / Hukum Syariah" class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">URL Foto Profil</label>
+                    <input type="url" id="mem-img" placeholder="https://..." class="w-full p-2.5 border rounded-xl">
+                </div>
+                <div>
+                    <label class="block font-semibold mb-1">Deskripsi Singkat / Quotation</label>
+                    <textarea id="mem-desc" rows="2" placeholder="Bio singkat..." class="w-full p-2.5 border rounded-xl"></textarea>
+                </div>
+                <button type="submit" class="w-full py-3 bg-kknDarkGreen text-white rounded-xl font-bold hover:bg-emerald-900 transition">Simpan Anggota</button>
+            </form>
+        </div>
+    </div>
+
+    <!-- MODAL 8: LIGHTBOX MODAL FOR GALLERY & VIDEO -->
+    <div id="lightboxModal" class="fixed inset-0 z-50 hidden bg-black/90 backdrop-blur-md flex items-center justify-center p-4" onclick="closeModal('lightboxModal')">
+        <div class="relative max-w-4xl w-full p-2 text-center" onclick="event.stopPropagation()">
+            <button onclick="closeModal('lightboxModal')" class="absolute -top-10 right-0 text-white text-2xl"><i class="fa-solid fa-xmark"></i></button>
+            <div id="lightbox-content">
+                <!-- Injected via JS -->
+            </div>
+        </div>
+    </div>
+
+    <!-- MAP MODAL -->
+    <div id="mapModal" class="fixed inset-0 z-50 hidden bg-black/70 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="bg-white rounded-3xl max-w-2xl w-full p-6 space-y-4 shadow-float">
+            <div class="flex justify-between items-center border-b pb-3">
+                <div>
+                    <h3 class="text-lg font-bold text-kknDarkGreen">Visual Peta Desa Mekarjaya</h3>
+                    <p class="text-xs text-slate-500">Kecamatan Sukaluyu, Kabupaten Cianjur</p>
+                </div>
+                <button onclick="closeModal('mapModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-lg"></i></button>
+            </div>
+            <div class="bg-emerald-50 p-4 rounded-2xl border border-emerald-100 text-center space-y-3">
+                <div class="h-64 rounded-xl bg-slate-200 overflow-hidden flex items-center justify-center relative">
+                    <img src="https://images.unsplash.com/photo-1524661135-423995f22d0b?auto=format&fit=crop&w=1000&q=80" class="w-full h-full object-cover" alt="Map Mekarjaya Mock">
+                    <div class="absolute inset-0 bg-emerald-900/30 flex items-center justify-center">
+                        <span class="bg-white/90 text-kknDarkGreen px-4 py-2 rounded-xl text-xs font-bold shadow-lg">📍 Posko KKN 224 JAYANTARA — Desa Mekarjaya</span>
+                    </div>
+                </div>
+                <p class="text-xs text-slate-600">Desa Mekarjaya terletak di wilayah strategis Sukaluyu Cianjur dengan potensi pertanian, kerajinan lokal, dan kegiatan kepemudaan yang aktif.</p>
+            </div>
+        </div>
+    </div>
+
+
+    <!-- ==================== JAVASCRIPT LOGIC & STATE ==================== -->
+    <script>
+        // Default Dataset fallback for initial rich state
+        const DEFAULT_MEMBERS = [
+            { id: 1, name: "Faiz", role: "Ketua Kelompok", dept: "Manajemen", desc: "Pemimpin yang responsif & selalu menjaga keharmonisan tim KKN 224 di Desa Mekarjaya.", img: "https://images.unsplash.com/photo-1539571696357-5a69c17a67c6?auto=format&fit=crop&w=400&q=80" },
+            { id: 2, name: "Fasya", role: "Sekretaris", dept: "Ilmu Komunikasi", desc: "Master administrasi, penyusun laporan harian & komunikasi publik kelompok.", img: "https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80" },
+            { id: 3, name: "Tera", role: "Bendahara", dept: "Akuntansi", desc: "Pengelola anggaran kegiatan yang teliti & cermat membagi alokasi program kerja.", img: "https://images.unsplash.com/photo-1517841905240-472988babdf9?auto=format&fit=crop&w=400&q=80" },
+            { id: 4, name: "Rizky", role: "Koordinator Program", dept: "Teknik Lingkungan", desc: "Inisiator workshop Eco-Enzyme & Rocket Stove di lingkungan RT/RW.", img: "https://images.unsplash.com/photo-1507003211169-0a1dd7228f2d?auto=format&fit=crop&w=400&q=80" },
+            { id: 5, name: "Nabila", role: "Divisi Keagamaan", dept: "Studi Agama", desc: "Penggerak kegiatan mengaji, wakaf Al-Qur'an & pengajian rutin ibu-ibu warga.", img: "https://images.unsplash.com/photo-1524504388940-b1c1722653e1?auto=format&fit=crop&w=400&q=80" },
+            { id: 6, name: "Aris", role: "Divisi Pubdok", dept: "Desain Komunikasi Visual", desc: "Fotografer & editor dibalik sinematik video dokumenter KKN 224.", img: "https://images.unsplash.com/photo-1500648767791-00dcc994a43e?auto=format&fit=crop&w=400&q=80" },
+            { id: 7, name: "Siti", role: "Divisi Pendidikan", dept: "Pendidikan Guru SD", desc: "Pengajar interaktif program sekolah & edukasi bahaya bullying pada anak.", img: "https://images.unsplash.com/photo-1494790108377-be9c29b29330?auto=format&fit=crop&w=400&q=80" },
+            { id: 8, name: "Bagas", role: "Divisi Humas", dept: "Hukum", desc: "Penghubung komunikasi antara kelompok KKN dengan tokoh masyarakat dan aparat desa.", img: "https://images.unsplash.com/photo-1492562080023-ab3db95bfbce?auto=format&fit=crop&w=400&q=80" },
+            { id: 9, name: "Dina", role: "Divisi Pemberdayaan", dept: "Ekonomi Syariah", desc: "Pendamping pendaftaran NIB & NPWP bagi para pelaku usaha mikro desa.", img: "https://images.unsplash.com/photo-1544005313-94ddf0286df2?auto=format&fit=crop&w=400&q=80" },
+            { id: 10, name: "Ilham", role: "Divisi Logistik", dept: "Teknik Sipil", desc: "Penanggung jawab peralatan & sarana teknis selama pengabdian berlangsung.", img: "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?auto=format&fit=crop&w=400&q=80" },
+            { id: 11, name: "Maya", role: "Divisi Kesehatan & Lingkungan", dept: "Kesehatan Masyarakat", desc: "Penyedia layanan cek kesehatan gratis & edukasi sanitasi keluarga.", img: "https://images.unsplash.com/photo-1531746020798-e6953c6e8e04?auto=format&fit=crop&w=400&q=80" },
+            { id: 12, name: "Fikri", role: "Anggota Div. Acara", dept: "Sosiologi", desc: "Konseptor acara malam perpisahan dan pameran hasil karya warga.", img: "https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=400&q=80" },
+            { id: 13, name: "Aulia", role: "Anggota Div. Pubdok", dept: "Jurnalistik", desc: "Penulis artikel prosiding dan pengelola media sosial KKN 224.", img: "https://images.unsplash.com/photo-1529626455594-4ff0802cfb7e?auto=format&fit=crop&w=400&q=80" },
+            { id: 14, name: "Hafiz", role: "Anggota Div. Logistik", dept: "Agroteknologi", desc: "Pendamping pembuatan Eco-Print berbasis pemanfaatan daun lokal.", img: "https://images.unsplash.com/photo-1472099645785-5658abf4ff4e?auto=format&fit=crop&w=400&q=80" }
+        ];
+
+        const DEFAULT_PROGRAMS = [
+            {
+                id: 1,
+                name: "Rocket Stove Hemat Energi",
+                category: "lingkungan",
+                badge: "🌱 Lingkungan",
+                bgBadge: "bg-kknGreenLight text-kknDarkGreen",
+                img: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80",
+                target: "Masyarakat & Pembakaran Kayu",
+                date: "04 Agustus 2026",
+                desc: "Inovasi tungku pembakaran kayu hemat bahan bakar untuk mengurangi emisi asap rumah tangga dan efisiensi kayu bakar warga."
+            },
+            {
+                id: 2,
+                name: "Pelatihan Pembuatan Eco-Enzyme",
+                category: "lingkungan",
+                badge: "🌱 Lingkungan",
+                bgBadge: "bg-kknGreenLight text-kknDarkGreen",
+                img: "https://images.unsplash.com/photo-1615811361523-6bd03d7748e7?auto=format&fit=crop&w=600&q=80",
+                target: "Ibu-Ibu PKK Desa Mekarjaya",
+                date: "06 Agustus 2026",
+                desc: "Pengolahan sampah organik sisa dapur menjadi cairan pembersih serbaguna yang ramah lingkungan dan bernilai guna."
+            },
+            {
+                id: 3,
+                name: "Workshop Crafting Eco Print",
+                category: "pemberdayaan",
+                badge: "💡 Pemberdayaan",
+                bgBadge: "bg-kknPeach text-amber-900",
+                img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80",
+                target: "Kelompok Wanita Tani & Pemuda",
+                date: "08 Agustus 2026",
+                desc: "Pemanfaatan zat warna dan jejak daun alami pada kain untuk menciptakan produk estetik berdaya saing jual tinggi."
+            },
+            {
+                id: 4,
+                name: "Edukasi Anti-Bullying & Gadget",
+                category: "pendidikan",
+                badge: "📚 Pendidikan",
+                bgBadge: "bg-kknPink text-pink-900",
+                img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80",
+                target: "Siswa SD & Remaja Desa",
+                date: "10 Agustus 2026",
+                desc: "Sosialisasi bijak berteknologi serta karakter saling menghormati antar sesama murid di lingkungan sekolah."
+            },
+            {
+                id: 5,
+                name: "Pendampingan NPWP & NIB UMKM",
+                category: "pemberdayaan",
+                badge: "💡 Pemberdayaan",
+                bgBadge: "bg-kknPeach text-amber-900",
+                img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+                target: "Pelaku Usaha Lokal Desa",
+                date: "12 Agustus 2026",
+                desc: "Fasilitasi legalitas izin usaha OSS agar UMKM Desa Mekarjaya siap naik kelas dan memperoleh akses perbankan."
+            },
+            {
+                id: 6,
+                name: "Wakaf Al-Qur'an & Iqra",
+                category: "keagamaan",
+                badge: "🕌 Keagamaan",
+                bgBadge: "bg-amber-100 text-amber-900",
+                img: "https://images.unsplash.com/photo-1585036156171-384164a8c675?auto=format&fit=crop&w=600&q=80",
+                target: "MDTA & DKM Masjid Desa",
+                date: "14 Agustus 2026",
+                desc: "Penyaluran mushaf Al-Qur'an dan bimbingan membaca bagi santri cilik untuk penguatan spiritualitas generasi muda."
+            }
+        ];
+
+        const DEFAULT_DOCUMENTS = [
+            { id: 1, title: "Berita Acara Rembuk Warga Prioritas KKN", date: "28 Juli 2026", desc: "Kesepakatan bersama kepala desa dan ketua RT se-Desa Mekarjaya terkait program kerja.", link: "#" },
+            { id: 2, title: "MoU Pendampingan UMKM Desa Mekarjaya", date: "12 Agustus 2026", desc: "Dokumen kerja sama penerbitan NIB & legalitas bagi 15 warung usaha warga.", link: "#" },
+            { id: 3, title: "Laporan Hasil Workshop Eco-Enzyme", date: "07 Agustus 2026", desc: "Ringkasan dokumentasi dan hasil evaluasi partisipasi kader PKK.", link: "#" }
+        ];
+
+        const DEFAULT_VIDEOS = [
+            { id: 1, title: "Video Profil KKN 224 JAYANTARA", category: "Video Profil", url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumb: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, title: "Dokumentasi Siklus 1 & Observasi", category: "Siklus I", url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumb: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, title: "Pelatihan Eco-Print Sinematik", category: "Program Kerja", url: "https://www.youtube.com/embed/dQw4w9WgXcQ", thumb: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        const DEFAULT_ARTICLES = [
+            {
+                id: 1,
+                title: "Membumikan Nilai Ekotheologi dalam Pengolahan Sampah Organik Desa",
+                author: "Rizky & Nabila",
+                category: "Jurnal",
+                date: "15 Agustus 2026",
+                abstract: "Artikel ini membahas sintesis ajaran kelestarian lingkungan dan aplikasi pembuatan Eco-Enzyme oleh masyarakat rural.",
+                img: "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80",
+                pdf: "#"
+            },
+            {
+                id: 2,
+                title: "Strategi Pemberdayaan UMKM Desa Mekarjaya Melalui Digitalisasi NIB",
+                author: "Dina & Fasya",
+                category: "Prosiding",
+                date: "16 Agustus 2026",
+                abstract: "Kajian kepatuhan legalitas usaha mikro berbasis pendampingan langsung mahasiswa KKN terhadap 15 pemilik usaha.",
+                img: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&w=600&q=80",
+                pdf: "#"
+            }
+        ];
+
+        const DEFAULT_LOGBOOKS = [
+            { id: 1, day: 1, date: "2026-07-20", title: "Penerimaan Mahasiswa & Sowan Kades", location: "Balai Desa Mekarjaya", desc: "Penyambutan resmi oleh Kepala Desa Mekarjaya dilanjutkan bersih-bersih posko utama." },
+            { id: 2, day: 5, date: "2026-07-25", title: "Survei Lapangan & Silaturahmi RT 01-04", location: "Kediaman Tokoh Masyarakat", desc: "Wawancara mendalam seputar mata pencaharian dan pengelolaan kebersihan dusun." },
+            { id: 3, day: 12, date: "2026-08-01", title: "Pelaksanaan Rembuk Warga SISDAMAS", location: "Aula Serbaguna Desa", desc: "Diskusi menyepakati prioritas program lingkungan dan pendampingan sekolah anak." }
+        ];
+
+        const DEFAULT_GALLERY = [
+            { id: 1, title: "Foto Bersama Tokoh Warga", category: "people", caption: "Kehangatan masyarakat Mekarjaya menyambut tim KKN 224.", img: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" },
+            { id: 2, title: "Pelatihan Eco-Print Kain", category: "programs", caption: "Ibu-ibu PKK antusias mencetak motif daun segar pada kain.", img: "https://images.unsplash.com/photo-1577896851231-70ef18881754?auto=format&fit=crop&w=600&q=80" },
+            { id: 3, title: "Kebersamaan di Posko Malam", category: "bts", caption: "Momen evaluasi dan tawa hangat di posko setelah seharian beraktivitas.", img: "https://images.unsplash.com/photo-1522071820081-009f0129c71c?auto=format&fit=crop&w=600&q=80" },
+            { id: 4, title: "Pengabdian Mengajar SD", category: "community", caption: "Senyum ceria anak-anak Desa Mekarjaya saat kelas mewarnai & dongeng.", img: "https://images.unsplash.com/photo-1509062522246-3755977927d7?auto=format&fit=crop&w=600&q=80" }
+        ];
+
+        // Data Loaders from LocalStorage
+        function loadData(key, fallback) {
+            try {
+                const stored = localStorage.getItem('kkn224_' + key);
+                return stored ? JSON.parse(stored) : fallback;
+            } catch (e) {
+                return fallback;
+            }
+        }
+
+        function saveData(key, data) {
+            try {
+                localStorage.setItem('kkn224_' + key, JSON.stringify(data));
+            } catch (e) {
+                console.error("Storage limit or error", e);
+            }
+        }
+
+        // Global State Objects
+        let membersData = loadData('members', DEFAULT_MEMBERS);
+        let programsData = loadData('programs', DEFAULT_PROGRAMS);
+        let documentsData = loadData('documents', DEFAULT_DOCUMENTS);
+        let videosData = loadData('videos', DEFAULT_VIDEOS);
+        let articlesData = loadData('articles', DEFAULT_ARTICLES);
+        let logbooksData = loadData('logbooks', DEFAULT_LOGBOOKS);
+        let galleryData = loadData('gallery', DEFAULT_GALLERY);
+
+        // Render Functions
+        function renderMembers() {
+            const container = document.getElementById('members-grid');
+            if (!container) return;
+            
+            container.innerHTML = membersData.map(m => `
+                <div onclick="showMemberDetail(${m.id})" class="bg-white rounded-3xl p-5 border border-emerald-100 shadow-card hover:shadow-lg transition cursor-pointer group flex flex-col items-center text-center">
+                    <div class="relative w-28 h-28 mb-4">
+                        <img src="${m.img}" alt="${m.name}" class="w-full h-full object-cover rounded-2xl group-hover:scale-105 transition duration-300" onerror="this.src='https://placehold.co/300x300/315C45/FFFFFF?text=${encodeURIComponent(m.name)}'">
+                        <span class="absolute -bottom-2 -right-2 bg-kknSage text-kknDarkGreen p-1.5 rounded-xl text-xs"><i class="fa-solid fa-sparkles"></i></span>
+                    </div>
+                    <h3 class="text-base font-bold heading-font text-kknDarkGreen group-hover:text-emerald-600 transition">${m.name}</h3>
+                    <span class="px-2.5 py-0.5 bg-kknPink/60 text-pink-900 text-[11px] font-bold rounded-full mt-1">${m.role}</span>
+                    <p class="text-xs text-slate-500 mt-1 font-medium">${m.dept}</p>
+                    <p class="text-[11px] text-slate-400 mt-2 line-clamp-2 italic">“${m.desc}”</p>
+                </div>
+            `).join('');
+        }
+
+        function renderPrograms(filter = 'all') {
+            const container = document.getElementById('programs-grid');
+            if (!container) return;
+            
+            const filtered = filter === 'all' ? programsData : programsData.filter(p => p.category === filter);
+            
+            container.innerHTML = filtered.map(p => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-card hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-48 overflow-hidden">
+                            <img src="${p.img}" alt="${p.name}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/315C45/FFFFFF?text=Program+KKN'">
+                            <span class="absolute top-3 left-3 px-3 py-1 text-xs font-bold rounded-full shadow-sm ${p.bgBadge || 'bg-kknSage text-kknDarkGreen'}">${p.badge || p.category}</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <h3 class="text-lg font-bold heading-font text-kknDarkGreen">${p.name}</h3>
+                            <p class="text-xs text-slate-500 font-medium"><i class="fa-regular fa-calendar mr-1.5 text-emerald-600"></i> ${p.date}</p>
+                            <p class="text-xs text-slate-500 font-medium"><i class="fa-solid fa-users mr-1.5 text-pink-500"></i> Sasaran: ${p.target}</p>
+                            <p class="text-xs text-slate-600 pt-2 leading-relaxed">${p.desc}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0">
+                        <button onclick="alert('Detail Program Kerja: ${p.name}\\n\\nSasaran: ${p.target}\\nDeskripsi: ${p.desc}')" class="w-full py-2.5 bg-kknGreenLight hover:bg-kknSage text-kknDarkGreen text-xs font-bold rounded-xl transition">Lihat Detail Program →</button>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderDocuments() {
+            const container = document.getElementById('documents-grid');
+            if (!container) return;
+            
+            container.innerHTML = documentsData.map(d => `
+                <div class="bg-white p-6 rounded-3xl border border-emerald-100 shadow-card hover:shadow-lg transition space-y-3 flex flex-col justify-between">
+                    <div>
+                        <div class="w-10 h-10 rounded-xl bg-kknGreenLight flex items-center justify-center text-kknDarkGreen font-bold mb-3">
+                            <i class="fa-solid fa-file-lines text-lg"></i>
+                        </div>
+                        <h3 class="text-base font-bold text-kknDarkGreen">${d.title}</h3>
+                        <p class="text-[11px] font-semibold text-emerald-700 mt-1">📅 ${d.date}</p>
+                        <p class="text-xs text-slate-600 mt-2 leading-relaxed">${d.desc}</p>
+                    </div>
+                    <div class="pt-3 border-t border-slate-100 flex items-center justify-between">
+                        <a href="${d.link || '#'}" target="_blank" onclick="if(d.link==='#') alert('Dokumen terarsip secara resmi di sekretariat KKN 224.');" class="text-xs font-bold text-kknDarkGreen hover:text-emerald-600 flex items-center">
+                            <i class="fa-solid fa-download mr-1.5"></i> Lihat Dokumen
+                        </a>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderVideos() {
+            const container = document.getElementById('video-grid');
+            if (!container) return;
+            
+            container.innerHTML = videosData.map(v => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-card hover:shadow-lg transition group">
+                    <div class="relative aspect-video bg-black cursor-pointer" onclick="playVideoModal('${v.url}', '${v.title}')">
+                        <img src="${v.thumb}" alt="${v.title}" class="w-full h-full object-cover opacity-90 group-hover:opacity-100 transition" onerror="this.src='https://placehold.co/600x400/315C45/FFFFFF?text=Video+KKN'">
+                        <div class="absolute inset-0 flex items-center justify-center">
+                            <div class="w-14 h-14 bg-white/90 group-hover:bg-kknPink text-kknDarkGreen group-hover:text-slate-900 rounded-full flex items-center justify-center shadow-lg transform group-hover:scale-110 transition">
+                                <i class="fa-solid fa-play text-xl ml-1"></i>
+                            </div>
+                        </div>
+                        <span class="absolute top-3 left-3 bg-black/60 text-white text-[10px] font-bold px-2.5 py-1 rounded-full backdrop-blur-sm">${v.category}</span>
+                    </div>
+                    <div class="p-5">
+                        <h3 class="text-sm font-bold text-kknDarkGreen group-hover:text-emerald-600 transition">${v.title}</h3>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderArticles() {
+            const container = document.getElementById('articles-grid');
+            if (!container) return;
+            
+            container.innerHTML = articlesData.map(a => `
+                <div class="bg-white rounded-3xl overflow-hidden border border-emerald-100 shadow-card hover:shadow-lg transition flex flex-col justify-between">
+                    <div>
+                        <div class="relative h-44 overflow-hidden">
+                            <img src="${a.img}" alt="${a.title}" class="w-full h-full object-cover" onerror="this.src='https://placehold.co/600x400/315C45/FFFFFF?text=Artikel+KKN'">
+                            <span class="absolute top-3 left-3 bg-kknPink text-pink-900 text-[10px] font-bold px-2.5 py-1 rounded-full">${a.category}</span>
+                        </div>
+                        <div class="p-6 space-y-2">
+                            <span class="text-[11px] font-medium text-slate-400">Oleh: ${a.author} • ${a.date}</span>
+                            <h3 class="text-base font-bold heading-font text-kknDarkGreen leading-snug">${a.title}</h3>
+                            <p class="text-xs text-slate-600 pt-1 line-clamp-3 leading-relaxed">${a.abstract}</p>
+                        </div>
+                    </div>
+                    <div class="p-6 pt-0 flex items-center justify-between">
+                        <button onclick="alert('Abstrak Lengkap:\\n\\n${a.abstract}')" class="text-xs font-bold text-kknDarkGreen hover:text-emerald-600">Read More →</button>
+                        ${a.pdf ? `<a href="${a.pdf}" target="_blank" class="text-xs text-emerald-700 font-semibold"><i class="fa-solid fa-file-pdf mr-1"></i> PDF</a>` : ''}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function renderLogbook() {
+            const container = document.getElementById('logbook-timeline');
+            if (!container) return;
+            
+            const searchVal = (document.getElementById('logbook-search')?.value || '').toLowerCase();
+            const filtered = logbooksData.filter(l => 
+                l.title.toLowerCase().includes(searchVal) || 
+                l.location.toLowerCase().includes(searchVal) ||
+                l.desc.toLowerCase().includes(searchVal)
+            );
+
+            if (filtered.length === 0) {
+                container.innerHTML = `<p class="text-center text-xs text-slate-400 py-8">Tidak ada logbook yang cocok dengan pencarian.</p>`;
+                return;
+            }
+
+            container.innerHTML = filtered.map(l => `
+                <div class="bg-white p-6 rounded-2xl border border-emerald-100 shadow-sm flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4 hover:border-kknSage transition">
+                    <div class="flex items-start space-x-4">
+                        <div class="px-3 py-2 bg-kknGreenLight text-kknDarkGreen rounded-xl text-center min-w-[70px]">
+                            <span class="block text-[10px] uppercase font-bold text-emerald-800">HARI KE</span>
+                            <span class="text-xl font-extrabold heading-font">${l.day}</span>
+                        </div>
+                        <div>
+                            <div class="flex items-center space-x-2 text-xs font-semibold text-emerald-800">
+                                <span>📅 ${l.date}</span>
+                                <span>•</span>
+                                <span>📍 ${l.location}</span>
+                            </div>
+                            <h3 class="text-base font-bold text-kknDarkGreen mt-1">${l.title}</h3>
+                            <p class="text-xs text-slate-600 mt-1 leading-relaxed">${l.desc}</p>
+                        </div>
+                    </div>
+                    <span class="px-3 py-1 bg-emerald-50 text-emerald-700 text-[11px] font-semibold rounded-full border border-emerald-100 shrink-0">Tercatat</span>
+                </div>
+            `).join('');
+        }
+
+        function renderAttendance() {
+            const tbody = document.getElementById('attendance-tbody');
+            if (!tbody) return;
+            
+            const searchVal = (document.getElementById('attendance-search')?.value || '').toLowerCase();
+            const filtered = membersData.filter(m => m.name.toLowerCase().includes(searchVal));
+
+            let totalHadir = 0;
+            let totalIzin = 0;
+
+            tbody.innerHTML = filtered.map(m => {
+                // Mock attendance calculation based on ID for consistency
+                const hadir = 34 + (m.id % 2 === 0 ? 1 : 0);
+                const izin = 35 - hadir;
+                const percent = Math.round((hadir / 35) * 100);
+
+                totalHadir += hadir;
+                totalIzin += izin;
+
+                return `
+                    <tr class="hover:bg-emerald-50/50 transition">
+                        <td class="px-6 py-4 font-bold text-kknDarkGreen flex items-center space-x-2">
+                            <img src="${m.img}" class="w-7 h-7 rounded-full object-cover" onerror="this.src='https://placehold.co/100x100/315C45/FFFFFF?text=M'">
+                            <span>${m.name}</span>
+                        </td>
+                        <td class="px-6 py-4 font-medium text-slate-600">${m.role}</td>
+                        <td class="px-6 py-4 text-center font-bold text-emerald-700">${hadir}</td>
+                        <td class="px-6 py-4 text-center font-bold text-amber-600">${izin}</td>
+                        <td class="px-6 py-4 text-center text-slate-400">0</td>
+                        <td class="px-6 py-4 text-center text-slate-400">0</td>
+                        <td class="px-6 py-4">
+                            <div class="flex items-center space-x-2">
+                                <div class="w-full bg-slate-100 h-2 rounded-full overflow-hidden">
+                                    <div class="bg-emerald-500 h-full rounded-full" style="width: ${percent}%"></div>
+                                </div>
+                                <span class="font-bold text-[11px] text-emerald-800">${percent}%</span>
+                            </div>
+                        </td>
+                    </tr>
+                `;
+            }).join('');
+
+            // Update header summary numbers
+            document.getElementById('att-total-members').innerText = membersData.length;
+            document.getElementById('att-total-izin').innerText = totalIzin;
+        }
+
+        function renderGallery(filter = 'all') {
+            const container = document.getElementById('gallery-grid');
+            if (!container) return;
+            
+            const filtered = filter === 'all' ? galleryData : galleryData.filter(g => g.category === filter);
+
+            container.innerHTML = filtered.map(g => `
+                <div class="break-inside-avoid polaroid mb-6 cursor-pointer" onclick="openGalleryLightbox('${g.img}', '${g.title}', '${g.caption}')">
+                    <img src="${g.img}" alt="${g.title}" class="w-full rounded-xl object-cover hover:scale-[1.02] transition duration-300" onerror="this.src='https://placehold.co/600x400/315C45/FFFFFF?text=Galeri+KKN'">
+                    <div class="mt-3">
+                        <h4 class="text-xs font-bold text-kknDarkGreen">${g.title}</h4>
+                        <p class="text-[10px] text-slate-500 mt-0.5">${g.caption || ''}</p>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // MODAL CONTROLS
+        function openModal(id) {
+            document.getElementById(id)?.classList.remove('hidden');
+        }
+
+        function closeModal(id) {
+            document.getElementById(id)?.classList.add('hidden');
+        }
+
+        function toggleMobileMenu() {
+            const menu = document.getElementById('mobile-menu');
+            menu?.classList.toggle('hidden');
+        }
+
+        function showMemberDetail(id) {
+            const member = membersData.find(m => m.id === id);
+            if (!member) return;
+
+            document.getElementById('modal-member-img').src = member.img;
+            document.getElementById('modal-member-name').innerText = member.name;
+            document.getElementById('modal-member-role').innerText = member.role;
+            document.getElementById('modal-member-dept').innerText = member.dept;
+            document.getElementById('modal-member-desc').innerText = `“${member.desc}”`;
+
+            openModal('memberDetailModal');
+        }
+
+        function openAddMemberModal() {
+            openModal('addMemberModal');
+        }
+
+        function openGalleryLightbox(img, title, caption) {
+            const content = document.getElementById('lightbox-content');
+            content.innerHTML = `
+                <img src="${img}" class="max-h-[75vh] mx-auto rounded-2xl shadow-2xl border-4 border-white mb-3" alt="${title}">
+                <h3 class="text-lg font-bold text-white">${title}</h3>
+                <p class="text-xs text-slate-300 mt-1">${caption}</p>
+            `;
+            openModal('lightboxModal');
+        }
+
+        function playVideoModal(url, title) {
+            const content = document.getElementById('lightbox-content');
+            content.innerHTML = `
+                <div class="aspect-video w-full rounded-2xl overflow-hidden shadow-2xl">
+                    <iframe src="${url}?autoplay=1" class="w-full h-full" frameborder="0" allow="autoplay; encrypted-media" allowfullscreen></iframe>
+                </div>
+                <h3 class="text-base font-bold text-white mt-3">${title}</h3>
+            `;
+            openModal('lightboxModal');
+        }
+
+        // FORM HANDLERS (PERSIST TO LOCALSTORAGE)
+        function handleFileSelect(event, targetInputId) {
+            const file = event.target.files[0];
+            if (file) {
+                const reader = new FileReader();
+                reader.onload = function(e) {
+                    document.getElementById(targetInputId).value = e.target.result;
+                };
+                reader.readAsDataURL(file);
+            }
+        }
+
+        function handlePhotoUpload(e) {
+            e.preventDefault();
+            const title = document.getElementById('photo-title').value;
+            const category = document.getElementById('photo-category').value;
+            const url = document.getElementById('photo-url').value || 'https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80';
+            const caption = document.getElementById('photo-caption').value;
+
+            const newPhoto = { id: Date.now(), title, category, img: url, caption };
+            galleryData.unshift(newPhoto);
+            saveData('gallery', galleryData);
+            renderGallery();
+            closeModal('addPhotoModal');
+            alert('Foto berhasil ditambahkan ke Galeri!');
+        }
+
+        function handleArticleSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('art-title').value;
+            const author = document.getElementById('art-author').value;
+            const category = document.getElementById('art-category').value;
+            const img = document.getElementById('art-image').value || 'https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?auto=format&fit=crop&w=600&q=80';
+            const abstract = document.getElementById('art-abstract').value;
+            const pdf = document.getElementById('art-pdf').value || '#';
+
+            const newArt = { id: Date.now(), title, author, category, date: "Agustus 2026", abstract, img, pdf };
+            articlesData.unshift(newArt);
+            saveData('articles', articlesData);
+            renderArticles();
+            closeModal('addArticleModal');
+            alert('Artikel/Prosiding berhasil dipublikasikan!');
+        }
+
+        function handleVideoSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('vid-title').value;
+            let url = document.getElementById('vid-url').value;
+            const category = document.getElementById('vid-category').value;
+
+            if (url.includes('watch?v=')) {
+                url = url.replace('watch?v=', 'embed/');
+            }
+
+            const newVid = { id: Date.now(), title, category, url, thumb: "https://images.unsplash.com/photo-1529156069898-49953e39b3ac?auto=format&fit=crop&w=600&q=80" };
+            videosData.unshift(newVid);
+            saveData('videos', videosData);
+            renderVideos();
+            closeModal('addVideoModal');
+            alert('Video berhasil disimpan!');
+        }
+
+        function handleLogbookSubmit(e) {
+            e.preventDefault();
+            const date = document.getElementById('log-date').value;
+            const day = document.getElementById('log-day').value;
+            const title = document.getElementById('log-title').value;
+            const location = document.getElementById('log-location').value;
+            const desc = document.getElementById('log-desc').value;
+
+            const newLog = { id: Date.now(), day: parseInt(day), date, title, location, desc };
+            logbooksData.unshift(newLog);
+            saveData('logbooks', logbooksData);
+            renderLogbook();
+            closeModal('addLogbookModal');
+            alert('Catatan logbook harian berhasil ditambahkan!');
+        }
+
+        function handleDocumentSubmit(e) {
+            e.preventDefault();
+            const title = document.getElementById('doc-title').value;
+            const date = document.getElementById('doc-date').value;
+            const desc = document.getElementById('doc-desc').value;
+            const link = document.getElementById('doc-link').value || '#';
+
+            const newDoc = { id: Date.now(), title, date, desc, link };
+            documentsData.unshift(newDoc);
+            saveData('documents', documentsData);
+            renderDocuments();
+            closeModal('addDocumentModal');
+            alert('Berita acara / Dokumen disimpan!');
+        }
+
+        function handleMemberSubmit(e) {
+            e.preventDefault();
+            const name = document.getElementById('mem-name').value;
+            const role = document.getElementById('mem-role').value;
+            const dept = document.getElementById('mem-dept').value;
+            const img = document.getElementById('mem-img').value || 'https://images.unsplash.com/photo-1534528741775-53994a69daeb?auto=format&fit=crop&w=400&q=80';
+            const desc = document.getElementById('mem-desc').value;
+
+            const newMem = { id: Date.now(), name, role, dept, desc, img };
+            membersData.push(newMem);
+            saveData('members', membersData);
+            renderMembers();
+            renderAttendance();
+            closeModal('addMemberModal');
+            alert('Anggota kelompok berhasil ditambahkan!');
+        }
+
+        // FILTER FUNCTIONS
+        function filterPrograms(cat) {
+            document.querySelectorAll('.prog-filter-btn').forEach(b => {
+                b.classList.remove('bg-kknDarkGreen', 'text-white');
+                b.classList.add('bg-white', 'text-emerald-900');
+            });
+            event.target.classList.remove('bg-white', 'text-emerald-900');
+            event.target.classList.add('bg-kknDarkGreen', 'text-white');
+            renderPrograms(cat);
+        }
+
+        function filterGallery(cat) {
+            document.querySelectorAll('.gal-filter-btn').forEach(b => {
+                b.classList.remove('bg-kknDarkGreen', 'text-white');
+                b.classList.add('bg-white', 'text-emerald-900');
+            });
+            event.target.classList.remove('bg-white', 'text-emerald-900');
+            event.target.classList.add('bg-kknDarkGreen', 'text-white');
+            renderGallery(cat);
+        }
+
+        function filterLogbook() {
+            renderLogbook();
+        }
+
+        function filterAttendance() {
+            renderAttendance();
+        }
+
+        function resetDataToDefault() {
+            if (confirm('Apakah Anda yakin ingin mereset seluruh data kembali ke tampilan default KKN 224?')) {
+                localStorage.clear();
+                membersData = DEFAULT_MEMBERS;
+                programsData = DEFAULT_PROGRAMS;
+                documentsData = DEFAULT_DOCUMENTS;
+                videosData = DEFAULT_VIDEOS;
+                articlesData = DEFAULT_ARTICLES;
+                logbooksData = DEFAULT_LOGBOOKS;
+                galleryData = DEFAULT_GALLERY;
+
+                renderAll();
+                alert('Data berhasil di-reset ke default.');
+            }
+        }
+
+        function renderAll() {
+            renderMembers();
+            renderPrograms();
+            renderDocuments();
+            renderVideos();
+            renderArticles();
+            renderLogbook();
+            renderAttendance();
+            renderGallery();
+        }
+
+        // Initialize on Load
+        window.onload = function() {
+            renderAll();
+        };
+    </script>
+</body>
+</html>
